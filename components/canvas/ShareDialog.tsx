@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import { X, Link2, Copy, Check, QrCode, Users } from 'lucide-react';
 
 interface ShareDialogProps {
@@ -15,6 +16,14 @@ export default function ShareDialog({ roomId, onClose }: ShareDialogProps) {
     const shareUrl = typeof window !== 'undefined'
         ? `${window.location.origin}/room/${roomId || 'new'}`
         : '';
+
+    const [qrImage, setQrImage] = useState('');
+    useEffect(() => {
+        if (!showQR) return;
+        QRCode.toDataURL(shareUrl, { width: 320, margin: 1 })
+            .then(setQrImage)
+            .catch(error => console.error('QR code failed', error));
+    }, [showQR, shareUrl]);
 
     const handleCopy = async () => {
         await navigator.clipboard.writeText(shareUrl);
@@ -82,12 +91,11 @@ export default function ShareDialog({ roomId, onClose }: ShareDialogProps) {
 
                     {showQR && (
                         <div className="mt-4 flex justify-center">
-                            <div className="w-48 h-48 bg-white rounded-xl p-4 flex items-center justify-center">
-                                {/* Placeholder for QR code - in production, use a QR library */}
-                                <div className="text-black text-xs text-center">
-                                    <QrCode size={100} className="mx-auto mb-2 text-gray-800" />
-                                    <span className="text-gray-500">QR Code</span>
-                                </div>
+                            <div className="w-48 h-48 bg-white rounded-xl p-2 flex items-center justify-center">
+                                {qrImage && (
+                                    // eslint-disable-next-line @next/next/no-img-element -- a generated data URL
+                                    <img src={qrImage} alt={`QR code for ${shareUrl}`} className="w-full h-full" />
+                                )}
                             </div>
                         </div>
                     )}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-01
+
+### Added
+- Select, move and resize shapes. Changes sync and can be undone.
+- Drawing and editing by touch and pen.
+- Optional TURN relay for video calls.
+
+### Fixed
+- Copy to Clipboard copies the canvas image.
+- Show QR Code shows a code for the room link.
+
 ## 1.0.0 - 2026-11-30
 
 ### Changed

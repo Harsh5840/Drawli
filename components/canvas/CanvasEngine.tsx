@@ -9,7 +9,9 @@ import RemoteCursors, { RemoteCursor } from './RemoteCursors';
 import VideoCall from './VideoCall';
 import { useRoomSocket, type ConnectionStatus } from '@/hooks/useRoomSocket';
 import { useShapeHistory } from '@/hooks/useShapeHistory';
-import type { ShapeOp } from '@/lib/ops';
+import toast from 'react-hot-toast';
+import { applyOp, type ShapeOp } from '@/lib/ops';
+import { fitShape, getBounds, handleAt, handlePoints, moveShape, resizeBounds, type Handle } from '@/lib/transform';
 import type { ClientMessage, ServerMessage } from '@/lib/protocol';
 import { isPointInShape, toSvg, type Point, type Shape, type TextShape } from '@/lib/shapes';
 
@@ -110,6 +112,30 @@ function drawShape(ctx: CanvasRenderingContext2D, shape: Shape) {
     }
 }
 
+interface Drag {
+    handle: Handle | null; // null moves the shape
+    origin: Point;
+    before: Shape;
+    shape: Shape;
+}
+
+function drawSelection(ctx: CanvasRenderingContext2D, shape: Shape, zoom: number) {
+    const bounds = getBounds(shape);
+    ctx.save();
+    ctx.strokeStyle = '#22d3ee';
+    ctx.fillStyle = '#0d1117';
+    ctx.lineWidth = 1 / zoom;
+    ctx.setLineDash([6 / zoom, 4 / zoom]);
+    ctx.strokeRect(bounds.x, bounds.y, bounds.width, bounds.height);
+    ctx.setLineDash([]);
+    const size = 8 / zoom;
+    for (const p of Object.values(handlePoints(bounds))) {
+        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+        ctx.strokeRect(p.x - size / 2, p.y - size / 2, size, size);
+    }
+    ctx.restore();
+}
+
 export default function CanvasEngine({ roomId, onSessionChange }: CanvasEngineProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -122,6 +148,7 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
 
     // Canvas state
     const [selectedShapeId, setSelectedShapeId] = useState<string | null>(null);
+    const [drag, setDrag] = useState<Drag | null>(null);
 
     // Viewport state
     const [zoom, setZoom] = useState(1);
@@ -149,9 +176,10 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
     // Connect to the room and keep the canvas in step with other users
     const sendRef = useRef<(message: ClientMessage) => void>(() => {});
     const publish = useCallback((op: ShapeOp) => {
-        sendRef.current(op.kind === 'add'
-            ? { type: 'shape:add', shape: op.shape }
-            : { type: 'shape:remove', id: op.shape.id });
+        // An update is sent as an add with the same id, which replaces the shape.
+        sendRef.current(op.kind === 'remove'
+            ? { type: 'shape:remove', id: op.shape.id }
+            : { type: 'shape:add', shape: op.shape });
     }, []);
     const { shapes, setShapes, commit, undo, redo, canUndo, canRedo } = useShapeHistory(publish);
     const shapesRef = useRef<Shape[]>([]);
@@ -180,7 +208,7 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
             }
             setShapes([...next.values()]);
         } else if (message.type === 'shape:add') {
-            setShapes(prev => [...prev.filter(s => s.id !== message.shape.id), message.shape]);
+            setShapes(prev => applyOp(prev, { kind: 'add', shape: message.shape }));
         } else if (message.type === 'shape:remove') {
             setShapes(prev => prev.filter(s => s.id !== message.id));
         } else if (message.type === 'cursor') {
@@ -249,14 +277,19 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
         setPan({ x: 0, y: 0 });
     };
 
-    // Handle mouse down
-    const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    // Mouse, pen and touch all arrive as pointer events
+    const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+        // Ignore extra fingers and secondary mouse buttons.
+        if (!e.isPrimary || e.button > 0) return;
         const rect = canvasRef.current?.getBoundingClientRect();
         if (!rect) return;
 
         const screenX = e.clientX - rect.left;
         const screenY = e.clientY - rect.top;
         const canvasPoint = screenToCanvas(screenX, screenY);
+
+        // Keep receiving the stroke when the finger or mouse leaves the canvas.
+        if (activeTool !== 'text') e.currentTarget.setPointerCapture(e.pointerId);
 
         if (activeTool === 'hand') {
             setIsDrawing(true);
@@ -272,7 +305,12 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
         }
 
         if (activeTool === 'select') {
-            // TODO: Implement selection
+            const radius = (e.pointerType === 'touch' ? 20 : 8) / zoom;
+            const current = shapes.find(s => s.id === selectedShapeId);
+            const handle = current ? handleAt(canvasPoint, getBounds(current), radius) : null;
+            const target = handle ? current : shapes.findLast(s => isPointInShape(canvasPoint, s, radius));
+            setSelectedShapeId(target?.id ?? null);
+            if (target) setDrag({ handle, origin: canvasPoint, before: target, shape: target });
             return;
         }
 
@@ -295,8 +333,28 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
         }
     };
 
-    // Handle mouse move
-    const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    // Where the dragged shape belongs for this pointer position
+    const draggedShape = ({ before, origin, handle }: Drag, e: React.PointerEvent): Shape => {
+        const rect = canvasRef.current?.getBoundingClientRect();
+        if (!rect) return before;
+        const point = screenToCanvas(e.clientX - rect.left, e.clientY - rect.top);
+        const dx = point.x - origin.x;
+        const dy = point.y - origin.y;
+        if (!dx && !dy) return before;
+        const from = getBounds(before);
+        return handle
+            ? fitShape(before, from, resizeBounds(from, handle, dx, dy))
+            : moveShape(before, dx, dy);
+    };
+
+    const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+        if (!e.isPrimary) return;
+
+        if (drag) {
+            setDrag({ ...drag, shape: draggedShape(drag, e) });
+            return;
+        }
+
         if (!isDrawing || !startPoint) return;
 
         const rect = canvasRef.current?.getBoundingClientRect();
@@ -394,14 +452,34 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
         setCurrentShape(previewShape);
     };
 
-    // Handle mouse up
-    const handleMouseUp = () => {
+    const handlePointerUp = (e: React.PointerEvent) => {
+        if (!e.isPrimary) return;
+        if (drag) {
+            // Read the release point itself; the last move may not have rendered yet.
+            const shape = draggedShape(drag, e);
+            // Skip the change if a collaborator erased the shape during the drag.
+            const stillThere = shapes.some(s => s.id === drag.before.id);
+            if (stillThere && shape !== drag.before) {
+                commit({ kind: 'update', shape, before: drag.before });
+            }
+            setDrag(null);
+            return;
+        }
         if (!isDrawing) return;
 
         if (currentShape && currentShape.id === 'temp') {
             commit({ kind: 'add', shape: { ...currentShape, id: generateId() } });
         }
 
+        setIsDrawing(false);
+        setStartPoint(null);
+        setCurrentShape(null);
+        setFreehandPoints([]);
+    };
+
+    // The system took the gesture away, so drop the unfinished change
+    const handlePointerCancel = () => {
+        setDrag(null);
         setIsDrawing(false);
         setStartPoint(null);
         setCurrentShape(null);
@@ -503,11 +581,14 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
         // Draw all shapes
         [...shapes, currentShape].filter(Boolean).forEach((shape) => {
             if (!shape) return;
-            drawShape(ctx, shape);
+            drawShape(ctx, drag && shape.id === drag.shape.id ? drag.shape : shape);
         });
 
+        const selected = activeTool === 'select' ? drag?.shape ?? shapes.find(s => s.id === selectedShapeId) : undefined;
+        if (selected) drawSelection(ctx, selected, zoom);
+
         ctx.restore();
-    }, [shapes, currentShape, pan, zoom]);
+    }, [shapes, currentShape, pan, zoom, drag, selectedShapeId, activeTool]);
 
     // Export canvas to image
     const handleExport = (format: 'png' | 'svg', transparent: boolean) => {
@@ -531,12 +612,25 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
             return;
         }
 
-        // Create a temporary canvas for export
+        const exportCanvas = renderImage(transparent);
+        if (!exportCanvas) return;
+
+        // Download
+        const link = document.createElement('a');
+        link.download = `drawli-canvas.${format}`;
+        link.href = exportCanvas.toDataURL(`image/${format}`);
+        link.click();
+    };
+
+    // The drawing without the selection box, on its own canvas
+    const renderImage = (transparent: boolean) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return null;
         const exportCanvas = document.createElement('canvas');
         exportCanvas.width = canvas.width;
         exportCanvas.height = canvas.height;
         const exportCtx = exportCanvas.getContext('2d');
-        if (!exportCtx) return;
+        if (!exportCtx) return null;
 
         // Fill background if not transparent
         if (!transparent) {
@@ -550,12 +644,23 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
         exportCtx.scale(zoom, zoom);
         shapes.forEach(shape => drawShape(exportCtx, shape));
         exportCtx.restore();
+        return exportCanvas;
+    };
 
-        // Download
-        const link = document.createElement('a');
-        link.download = `drawli-canvas.${format}`;
-        link.href = exportCanvas.toDataURL(`image/${format}`);
-        link.click();
+    const handleCopyImage = async (transparent: boolean): Promise<boolean> => {
+        try {
+            const image = renderImage(transparent);
+            if (!image) return false;
+            // Passing a promise keeps the click's permission in Safari.
+            const png = new Promise<Blob>((resolve, reject) =>
+                image.toBlob(blob => (blob ? resolve(blob) : reject(new Error('No image'))), 'image/png'));
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+            return true;
+        } catch (error) {
+            console.error('Copy failed', error);
+            toast.error('Could not copy the image. Use Download instead.');
+            return false;
+        }
     };
 
     // Get cursor style based on active tool
@@ -575,9 +680,11 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
 
             <canvas
                 ref={canvasRef}
-                onMouseDown={handleMouseDown}
-                onMouseMove={(e) => {
-                    handleMouseMove(e);
+                onPointerDown={handlePointerDown}
+                // Keep focus on the text box that is about to appear.
+                onMouseDown={(e) => { if (activeTool === 'text') e.preventDefault(); }}
+                onPointerMove={(e) => {
+                    handlePointerMove(e);
                     // Send cursor position (throttled to 30fps)
                     if (roomId) {
                         const now = Date.now();
@@ -591,9 +698,9 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
                         }
                     }
                 }}
-                onMouseUp={handleMouseUp}
-                onMouseLeave={handleMouseUp}
-                className="absolute inset-0"
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                className="absolute inset-0 touch-none"
             />
 
             <Toolbar
@@ -664,6 +771,7 @@ export default function CanvasEngine({ roomId, onSessionChange }: CanvasEnginePr
                 <ExportDialog
                     onClose={() => setShowExportDialog(false)}
                     onExport={handleExport}
+                    onCopy={handleCopyImage}
                 />
             )}
 

@@ -6,6 +6,10 @@ services:
     environment:
       DATABASE_URL: postgres://drawli:drawli@db:5432/drawli
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (openssl rand -hex 32)}
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_CREDENTIAL: ${TURN_CREDENTIAL:-}
     depends_on:
       db:
         condition: service_healthy

@@ -89,8 +89,8 @@ type Signal =
     | { description: RTCSessionDescriptionInit }
     | { candidate: RTCIceCandidateInit };
 
-// ICE servers configuration
-const ICE_SERVERS: RTCConfiguration = {
+// Used if the server's list cannot be fetched
+const FALLBACK_ICE: RTCConfiguration = {
     iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
         { urls: 'stun:stun1.l.google.com:19302' },
@@ -108,6 +108,8 @@ export default function VideoCall({ send, subscribe, self, onClose }: VideoCallP
     const localStream = useRef<MediaStream | null>(null);
     const peerConnections = useRef<Map<string, RTCPeerConnection>>(new Map());
     const pendingCandidates = useRef<Map<string, RTCIceCandidateInit[]>>(new Map());
+
+    const rtcConfig = useRef<RTCConfiguration>(FALLBACK_ICE);
 
     // Start local media
     const startLocalMedia = async () => {
@@ -143,7 +145,7 @@ export default function VideoCall({ send, subscribe, self, onClose }: VideoCallP
         const existing = peerConnections.current.get(remote.id);
         if (existing) return existing;
 
-        const pc = new RTCPeerConnection(ICE_SERVERS);
+        const pc = new RTCPeerConnection(rtcConfig.current);
         const stream = localStream.current;
         stream?.getTracks().forEach(track => pc.addTrack(track, stream));
 
@@ -172,6 +174,12 @@ export default function VideoCall({ send, subscribe, self, onClose }: VideoCallP
         const stream = await startLocalMedia();
         if (!stream) return;
         localStream.current = stream;
+        try {
+            const response = await fetch('/api/ice');
+            if (response.ok) rtcConfig.current = await response.json();
+        } catch (error) {
+            console.error('Using public STUN servers only', error);
+        }
         setIsInCall(true);
 
         // Add self to participants
