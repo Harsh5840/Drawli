@@ -1,0 +1,1313 @@
+{
+ "project": "Drawli",
+ "currency": "INR",
+ "rate": 500,
+ "basis": "Modelled schedule. This record was prepared on 30 November 2026 from the Git history. Sprint dates, resolution dates, story points, estimates, hours, cost and team allocation are planning values for coursework, not records of work as it happened. Development took place from March 2025 to January 2026 and on 30 November 2026. Assignees do not indicate code authorship.",
+ "sprints": [
+  {
+   "name": "DRW Sprint 1",
+   "start": "2026-10-05",
+   "end": "2026-10-11",
+   "goal": "Set up the project, servers and data model."
+  },
+  {
+   "name": "DRW Sprint 2",
+   "start": "2026-10-12",
+   "end": "2026-10-18",
+   "goal": "Deliver sign-in, rooms and the first message flow."
+  },
+  {
+   "name": "DRW Sprint 3",
+   "start": "2026-10-19",
+   "end": "2026-10-25",
+   "goal": "Draw shapes and share them between users."
+  },
+  {
+   "name": "DRW Sprint 4",
+   "start": "2026-10-26",
+   "end": "2026-11-01",
+   "goal": "Complete the shape tools and refactor the front end."
+  },
+  {
+   "name": "DRW Sprint 5",
+   "start": "2026-11-02",
+   "end": "2026-11-08",
+   "goal": "Containerise the product and automate its pipeline."
+  },
+  {
+   "name": "DRW Sprint 6",
+   "start": "2026-11-09",
+   "end": "2026-11-15",
+   "goal": "Rebuild the canvas, interface and server interfaces."
+  },
+  {
+   "name": "DRW Sprint 7",
+   "start": "2026-11-16",
+   "end": "2026-11-22",
+   "goal": "Add video calls, live sharing and deployment fixes."
+  },
+  {
+   "name": "DRW Sprint 8",
+   "start": "2026-11-23",
+   "end": "2026-11-30",
+   "goal": "Deliver one Next.js application with working collaboration."
+  }
+ ],
+ "epics": [
+  {
+   "id": "E1",
+   "summary": "Project setup and architecture",
+   "component": "DevOps"
+  },
+  {
+   "id": "E2",
+   "summary": "Accounts and authentication",
+   "component": "Auth"
+  },
+  {
+   "id": "E3",
+   "summary": "Data model and persistence",
+   "component": "Database"
+  },
+  {
+   "id": "E4",
+   "summary": "Rooms",
+   "component": "Backend"
+  },
+  {
+   "id": "E5",
+   "summary": "Real-time collaboration",
+   "component": "Realtime"
+  },
+  {
+   "id": "E6",
+   "summary": "Drawing canvas and tools",
+   "component": "Frontend"
+  },
+  {
+   "id": "E7",
+   "summary": "Video calling",
+   "component": "Realtime"
+  },
+  {
+   "id": "E8",
+   "summary": "Web interface and landing page",
+   "component": "Frontend"
+  },
+  {
+   "id": "E9",
+   "summary": "Build and deployment",
+   "component": "DevOps"
+  },
+  {
+   "id": "E10",
+   "summary": "Quality and documentation",
+   "component": "QA"
+  }
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "epic": "E1",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Initialise the Turborepo workspace",
+   "acceptance": [
+    "Workspace builds with pnpm",
+    "Starter apps are replaced by project apps"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-05",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "7c80024 fff6965",
+   "sprint": "DRW Sprint 1",
+   "cost": 2000,
+   "commitDate": "2025-03-26"
+  },
+  {
+   "id": "I2",
+   "epic": "E1",
+   "type": "Task",
+   "component": "Backend",
+   "summary": "Set up HTTP and WebSocket server packages",
+   "acceptance": [
+    "Both servers have their own package and TypeScript config",
+    "Both servers start"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-10-05",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "0415bbf",
+   "sprint": "DRW Sprint 1",
+   "cost": 1000,
+   "commitDate": "2025-03-26"
+  },
+  {
+   "id": "I3",
+   "epic": "E1",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Create shared backend, common and database packages",
+   "acceptance": [
+    "Shared configuration is importable by both servers"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-06",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "5f2364a",
+   "sprint": "DRW Sprint 1",
+   "cost": 2000,
+   "commitDate": "2025-03-27"
+  },
+  {
+   "id": "I4",
+   "epic": "E3",
+   "type": "Task",
+   "component": "Database",
+   "summary": "Initialise the database package with Prisma",
+   "acceptance": [
+    "Prisma client is generated from a schema"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-10-06",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "f8445b2 7b37cd9",
+   "sprint": "DRW Sprint 1",
+   "cost": 1000,
+   "commitDate": "2025-03-27"
+  },
+  {
+   "id": "I5",
+   "epic": "E3",
+   "type": "Story",
+   "component": "Database",
+   "summary": "Store users, rooms and chat messages",
+   "acceptance": [
+    "Migration creates user, room and chat tables",
+    "Models are related by keys"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-07",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "c8a701f",
+   "sprint": "DRW Sprint 1",
+   "cost": 3500,
+   "commitDate": "2025-03-27"
+  },
+  {
+   "id": "I6",
+   "epic": "E3",
+   "type": "Sub-task",
+   "component": "Database",
+   "summary": "Make user email unique",
+   "acceptance": [
+    "Migration adds a unique constraint on email"
+   ],
+   "storyPoints": 1,
+   "estimateHours": 1,
+   "spentHours": 1,
+   "date": "2026-10-07",
+   "assignee": "Harsh Shukla",
+   "parent": "I5",
+   "status": "Done",
+   "commits": "c5ecbd2",
+   "sprint": "DRW Sprint 1",
+   "cost": 500,
+   "commitDate": "2025-03-28"
+  },
+  {
+   "id": "I7",
+   "epic": "E2",
+   "type": "Story",
+   "component": "Auth",
+   "summary": "As a user I can sign up and sign in through the HTTP API",
+   "acceptance": [
+    "Sign-up and sign-in endpoints validate input",
+    "A token is issued on sign-in"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-08",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "14fb0ef 89df495",
+   "sprint": "DRW Sprint 1",
+   "cost": 3500,
+   "commitDate": "2025-03-28"
+  },
+  {
+   "id": "I8",
+   "epic": "E2",
+   "type": "Sub-task",
+   "component": "Auth",
+   "summary": "Protect endpoints with token middleware",
+   "acceptance": [
+    "Requests without a valid token are rejected"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-10-08",
+   "assignee": "Paawan Jain",
+   "parent": "I7",
+   "status": "Done",
+   "commits": "5f2364a 89df495",
+   "sprint": "DRW Sprint 1",
+   "cost": 1000,
+   "commitDate": "2025-03-28"
+  },
+  {
+   "id": "I9",
+   "epic": "E4",
+   "type": "Story",
+   "component": "Backend",
+   "summary": "As a signed-in user I can create a room",
+   "acceptance": [
+    "Room is saved with its creator",
+    "Room can be looked up by slug"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-09",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "4c617f2 e490b3a",
+   "sprint": "DRW Sprint 1",
+   "cost": 2000,
+   "commitDate": "2025-03-28"
+  },
+  {
+   "id": "I10",
+   "epic": "E5",
+   "type": "Story",
+   "component": "Realtime",
+   "summary": "As a user I receive messages from others in my room",
+   "acceptance": [
+    "WebSocket server tracks users and rooms",
+    "Messages reach every member of the room"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-12",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "7df8689 e490b3a",
+   "sprint": "DRW Sprint 2",
+   "cost": 3500,
+   "commitDate": "2025-03-28"
+  },
+  {
+   "id": "I11",
+   "epic": "E4",
+   "type": "Bug",
+   "component": "Backend",
+   "summary": "Chat history and room endpoints return errors",
+   "acceptance": [
+    "Endpoints return the expected data"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-10-12",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "6c9ca97",
+   "sprint": "DRW Sprint 2",
+   "cost": 1000,
+   "commitDate": "2025-03-29"
+  },
+  {
+   "id": "I12",
+   "epic": "E8",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a visitor I see a home page with sign-in and sign-up screens",
+   "acceptance": [
+    "Home, sign-in and sign-up routes render"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-13",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "0ee8957 c47ad06",
+   "sprint": "DRW Sprint 2",
+   "cost": 3500,
+   "commitDate": "2025-03-29"
+  },
+  {
+   "id": "I13",
+   "epic": "E6",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a user I can draw a rectangle on a canvas",
+   "acceptance": [
+    "Drag creates a rectangle",
+    "Canvas redraws existing shapes"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-14",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "bc1d25e 0b0ea81 7be8a88",
+   "sprint": "DRW Sprint 2",
+   "cost": 3500,
+   "commitDate": "2025-03-29"
+  },
+  {
+   "id": "I14",
+   "epic": "E5",
+   "type": "Story",
+   "component": "Realtime",
+   "summary": "As a user I see shapes that others draw",
+   "acceptance": [
+    "Client sends shapes over the socket",
+    "Other clients in the room draw them"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-10-15",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "4486707 1fb09ab cf41ffd",
+   "sprint": "DRW Sprint 2",
+   "cost": 6000,
+   "commitDate": "2025-03-30"
+  },
+  {
+   "id": "I15",
+   "epic": "E5",
+   "type": "Sub-task",
+   "component": "Realtime",
+   "summary": "Fix socket message handling errors",
+   "acceptance": [
+    "Server and client exchange messages without errors"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-16",
+   "assignee": "Rohit Nain",
+   "parent": "I14",
+   "status": "Done",
+   "commits": "2f4d509",
+   "sprint": "DRW Sprint 2",
+   "cost": 2000,
+   "commitDate": "2025-03-30"
+  },
+  {
+   "id": "I16",
+   "epic": "E6",
+   "type": "Task",
+   "component": "Frontend",
+   "summary": "Complete the first front-end drawing flow",
+   "acceptance": [
+    "Drawing logic handles the room canvas end to end"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-19",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "78a5748",
+   "sprint": "DRW Sprint 3",
+   "cost": 2000,
+   "commitDate": "2025-03-30"
+  },
+  {
+   "id": "I17",
+   "epic": "E6",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a user I can choose a shape tool from icon buttons",
+   "acceptance": [
+    "Icon toolbar switches the active shape"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-19",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "f81fe48",
+   "sprint": "DRW Sprint 3",
+   "cost": 2000,
+   "commitDate": "2025-03-31"
+  },
+  {
+   "id": "I18",
+   "epic": "E6",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a user I can draw circles, lines, text and freehand strokes",
+   "acceptance": [
+    "Each tool creates its shape",
+    "Shapes survive a redraw"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-10-20",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "882501f 4a5a06b",
+   "sprint": "DRW Sprint 3",
+   "cost": 6000,
+   "commitDate": "2025-03-31"
+  },
+  {
+   "id": "I19",
+   "epic": "E6",
+   "type": "Bug",
+   "component": "Frontend",
+   "summary": "Canvas does not use the selected tool correctly",
+   "acceptance": [
+    "Selected tool is applied to new shapes"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-10-21",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "ea68f96",
+   "sprint": "DRW Sprint 3",
+   "cost": 1000,
+   "commitDate": "2025-04-01"
+  },
+  {
+   "id": "I20",
+   "epic": "E6",
+   "type": "Bug",
+   "component": "Frontend",
+   "summary": "Tool icon buttons fail to render",
+   "acceptance": [
+    "Icon buttons render without errors"
+   ],
+   "storyPoints": 1,
+   "estimateHours": 1,
+   "spentHours": 1,
+   "date": "2026-10-21",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "780ba41",
+   "sprint": "DRW Sprint 3",
+   "cost": 500,
+   "commitDate": "2025-04-01"
+  },
+  {
+   "id": "I21",
+   "epic": "E8",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a visitor I can read the product features on the landing page",
+   "acceptance": [
+    "Feature data renders as cards"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-22",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "591f94d",
+   "sprint": "DRW Sprint 3",
+   "cost": 2000,
+   "commitDate": "2025-07-22"
+  },
+  {
+   "id": "I22",
+   "epic": "E1",
+   "type": "Task",
+   "component": "Frontend",
+   "summary": "Refactor the front end and adopt shadcn components",
+   "acceptance": [
+    "Actions, components and hero canvas are separated",
+    "UI primitives come from shadcn"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-10-23",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "e37f939",
+   "sprint": "DRW Sprint 3",
+   "cost": 6000,
+   "commitDate": "2025-07-22"
+  },
+  {
+   "id": "I23",
+   "epic": "E9",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Containerise the front end and both servers",
+   "acceptance": [
+    "Each app has a Dockerfile",
+    "Compose starts the stack"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-26",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "b962ec6 275b3b0 eafeabd",
+   "sprint": "DRW Sprint 4",
+   "cost": 3500,
+   "commitDate": "2025-07-22"
+  },
+  {
+   "id": "I24",
+   "epic": "E9",
+   "type": "Sub-task",
+   "component": "DevOps",
+   "summary": "Fix Docker build context and ignore files",
+   "acceptance": [
+    "Images build from the repository root"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-10-27",
+   "assignee": "Rohit Nain",
+   "parent": "I23",
+   "status": "Done",
+   "commits": "8b866ac",
+   "sprint": "DRW Sprint 4",
+   "cost": 2000,
+   "commitDate": "2025-07-23"
+  },
+  {
+   "id": "I25",
+   "epic": "E9",
+   "type": "Story",
+   "component": "DevOps",
+   "summary": "As a maintainer I have a CI/CD pipeline and production Compose file",
+   "acceptance": [
+    "Workflow builds images on push",
+    "Production Compose and build scripts exist"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-10-28",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "682a63f",
+   "sprint": "DRW Sprint 4",
+   "cost": 3500,
+   "commitDate": "2025-09-11"
+  },
+  {
+   "id": "I26",
+   "epic": "E1",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Replace the monorepo with separate Go backend and Next.js front end",
+   "acceptance": [
+    "Old apps are removed",
+    "New backend and frontend folders build"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-10-29",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "093aed9",
+   "sprint": "DRW Sprint 4",
+   "cost": 6000,
+   "commitDate": "2026-01-09"
+  },
+  {
+   "id": "I27",
+   "epic": "E6",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a user I have an infinite canvas with pan, zoom, undo and export",
+   "acceptance": [
+    "Toolbar, grid, pan and zoom work",
+    "Export and share dialogs open"
+   ],
+   "storyPoints": 13,
+   "estimateHours": 20,
+   "spentHours": 20,
+   "date": "2026-11-02",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "071d6dd",
+   "sprint": "DRW Sprint 5",
+   "cost": 10000,
+   "commitDate": "2026-01-09"
+  },
+  {
+   "id": "I28",
+   "epic": "E8",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a visitor I have a redesigned navigation bar and footer",
+   "acceptance": [
+    "Navigation works on desktop and mobile"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-11-03",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "a039816",
+   "sprint": "DRW Sprint 5",
+   "cost": 2000,
+   "commitDate": "2026-01-09"
+  },
+  {
+   "id": "I29",
+   "epic": "E2",
+   "type": "Story",
+   "component": "Backend",
+   "summary": "Rebuild authentication and room APIs in Go",
+   "acceptance": [
+    "Sign-up, sign-in and room endpoints match the front end",
+    "Passwords are hashed"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-11-04",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "6ba0cd9",
+   "sprint": "DRW Sprint 5",
+   "cost": 6000,
+   "commitDate": "2026-01-09"
+  },
+  {
+   "id": "I30",
+   "epic": "E7",
+   "type": "Story",
+   "component": "Realtime",
+   "summary": "As a user I can start a video call from the canvas",
+   "acceptance": [
+    "Call panel shows local video",
+    "WebRTC signalling messages are defined"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-11-05",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "79faa62",
+   "sprint": "DRW Sprint 5",
+   "cost": 6000,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I31",
+   "epic": "E5",
+   "type": "Story",
+   "component": "Realtime",
+   "summary": "As a user I see live cursors of collaborators",
+   "acceptance": [
+    "Remote cursors show a name and colour"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-11-09",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "79faa62",
+   "sprint": "DRW Sprint 6",
+   "cost": 2000,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I32",
+   "epic": "E4",
+   "type": "Story",
+   "component": "Backend",
+   "summary": "As a user I can go live from the draw page and share a link",
+   "acceptance": [
+    "Go Live button creates a room",
+    "Panel shows the share link"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-11-09",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "83c0d99",
+   "sprint": "DRW Sprint 6",
+   "cost": 3500,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I33",
+   "epic": "E2",
+   "type": "Story",
+   "component": "Auth",
+   "summary": "As a user I can sign in with Google",
+   "acceptance": [
+    "OAuth redirect and callback exist",
+    "User is created or matched"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-11-10",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "cf1d9ce",
+   "sprint": "DRW Sprint 6",
+   "cost": 3500,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I34",
+   "epic": "E9",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Add the backend Dockerfile for deployment",
+   "acceptance": [
+    "Backend image builds"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-10",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "7ac00cb",
+   "sprint": "DRW Sprint 6",
+   "cost": 1000,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I35",
+   "epic": "E9",
+   "type": "Bug",
+   "component": "DevOps",
+   "summary": "Backend build fails on the host Go version",
+   "acceptance": [
+    "Module builds with Go 1.23"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-11",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "a1912df 4fb349e",
+   "sprint": "DRW Sprint 6",
+   "cost": 1000,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I36",
+   "epic": "E9",
+   "type": "Bug",
+   "component": "DevOps",
+   "summary": "Server does not bind to the host-provided port",
+   "acceptance": [
+    "PORT value without a colon is accepted"
+   ],
+   "storyPoints": 1,
+   "estimateHours": 1,
+   "spentHours": 1,
+   "date": "2026-11-11",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "6959bc5",
+   "sprint": "DRW Sprint 6",
+   "cost": 500,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I37",
+   "epic": "E9",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Point the front end at the deployed backend",
+   "acceptance": [
+    "API and socket URLs come from configuration"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-12",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "1c43c3e 2c746dc",
+   "sprint": "DRW Sprint 6",
+   "cost": 1000,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I38",
+   "epic": "E9",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Upgrade Next.js to fix CVE-2025-55182",
+   "acceptance": [
+    "Next.js is on a patched release"
+   ],
+   "storyPoints": 1,
+   "estimateHours": 1,
+   "spentHours": 1,
+   "date": "2026-11-12",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "77a911c",
+   "sprint": "DRW Sprint 6",
+   "cost": 500,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I39",
+   "epic": "E9",
+   "type": "Bug",
+   "component": "DevOps",
+   "summary": "Front-end build fails on an internal Next.js import",
+   "acceptance": [
+    "Build passes without the internal import"
+   ],
+   "storyPoints": 1,
+   "estimateHours": 1,
+   "spentHours": 1,
+   "date": "2026-11-13",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "f90f896",
+   "sprint": "DRW Sprint 6",
+   "cost": 500,
+   "commitDate": "2026-01-10"
+  },
+  {
+   "id": "I40",
+   "epic": "E1",
+   "type": "Story",
+   "component": "Backend",
+   "summary": "Rebuild the product as a single Next.js application",
+   "acceptance": [
+    "API routes and WebSocket server replace the Go backend",
+    "Existing page routes still work",
+    "Build passes"
+   ],
+   "storyPoints": 13,
+   "estimateHours": 20,
+   "spentHours": 20,
+   "date": "2026-11-16",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 7",
+   "cost": 10000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I41",
+   "epic": "E3",
+   "type": "Sub-task",
+   "component": "Database",
+   "summary": "Persist users, rooms and shapes in PostgreSQL",
+   "acceptance": [
+    "Schema is created on first use",
+    "Shapes are saved per room"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-11-17",
+   "assignee": "Harsh Shukla",
+   "parent": "I40",
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 7",
+   "cost": 2000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I42",
+   "epic": "E2",
+   "type": "Story",
+   "component": "Auth",
+   "summary": "As a user I can use email and password sign-in with a secure session",
+   "acceptance": [
+    "Passwords are hashed",
+    "Session cookie is HTTP-only",
+    "Sign out works"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-11-18",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 7",
+   "cost": 3500,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I43",
+   "epic": "E4",
+   "type": "Bug",
+   "component": "Backend",
+   "summary": "Go Live shares a link to a room that does not exist",
+   "acceptance": [
+    "Shared link opens the created room"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 4,
+   "date": "2026-11-19",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 7",
+   "cost": 2000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I44",
+   "epic": "E5",
+   "type": "Bug",
+   "component": "Realtime",
+   "summary": "Erase, undo and text changes do not reach collaborators",
+   "acceptance": [
+    "All changes sync",
+    "Late joiners receive the canvas"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 12,
+   "date": "2026-11-20",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 7",
+   "cost": 6000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I45",
+   "epic": "E7",
+   "type": "Bug",
+   "component": "Realtime",
+   "summary": "Video calls never connect",
+   "acceptance": [
+    "Join messages are delivered",
+    "Signals carry the sender",
+    "Two browsers show two videos"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-11-23",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 8",
+   "cost": 3500,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I46",
+   "epic": "E6",
+   "type": "Bug",
+   "component": "Frontend",
+   "summary": "Eraser removes only rectangles and ellipses",
+   "acceptance": [
+    "Eraser removes every shape type"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-23",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 8",
+   "cost": 1000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I47",
+   "epic": "E6",
+   "type": "Bug",
+   "component": "Frontend",
+   "summary": "Typing text switches tools and closes the text box",
+   "acceptance": [
+    "Typed text is placed on the canvas"
+   ],
+   "storyPoints": 1,
+   "estimateHours": 1,
+   "spentHours": 1,
+   "date": "2026-11-24",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 8",
+   "cost": 500,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I48",
+   "epic": "E6",
+   "type": "Bug",
+   "component": "Frontend",
+   "summary": "SVG export produces a PNG image",
+   "acceptance": [
+    "Downloaded file is valid SVG"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-25",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 8",
+   "cost": 1000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I49",
+   "epic": "E4",
+   "type": "Bug",
+   "component": "Backend",
+   "summary": "Collaborate link and named rooms do not open",
+   "acceptance": [
+    "Collaborate opens create or join",
+    "Join by name works"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-26",
+   "assignee": "Paawan Jain",
+   "parent": null,
+   "status": "Done",
+   "commits": "570847c",
+   "sprint": "DRW Sprint 8",
+   "cost": 1000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I50",
+   "epic": "E10",
+   "type": "Task",
+   "component": "QA",
+   "summary": "Add tests for accounts, shapes and live collaboration",
+   "acceptance": [
+    "Seven tests pass locally and in CI"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-11-26",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "6112777",
+   "sprint": "DRW Sprint 8",
+   "cost": 3500,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I51",
+   "epic": "E9",
+   "type": "Task",
+   "component": "DevOps",
+   "summary": "Add Dockerfile, Compose and CI with container start check",
+   "acceptance": [
+    "CI runs lint, typecheck, test and build",
+    "Container healthcheck passes in CI"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 7,
+   "date": "2026-11-27",
+   "assignee": "Rohit Nain",
+   "parent": null,
+   "status": "Done",
+   "commits": "b7b5fb9 8b032e8",
+   "sprint": "DRW Sprint 8",
+   "cost": 3500,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I52",
+   "epic": "E10",
+   "type": "Task",
+   "component": "Docs",
+   "summary": "Write README and changelog for 1.0.0",
+   "acceptance": [
+    "README covers purpose, setup, scripts and screenshots",
+    "Changelog lists changes"
+   ],
+   "storyPoints": 2,
+   "estimateHours": 2,
+   "spentHours": 2,
+   "date": "2026-11-30",
+   "assignee": "Harsh Shukla",
+   "parent": null,
+   "status": "Done",
+   "commits": "eab608f",
+   "sprint": "DRW Sprint 8",
+   "cost": 1000,
+   "commitDate": "2026-11-30"
+  },
+  {
+   "id": "I53",
+   "epic": "E6",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a user I can select, move and resize shapes",
+   "acceptance": [
+    "Select tool picks a shape",
+    "Changes sync"
+   ],
+   "storyPoints": 8,
+   "estimateHours": 12,
+   "spentHours": 0,
+   "date": null,
+   "assignee": null,
+   "parent": null,
+   "status": "To Do",
+   "commits": "",
+   "sprint": null,
+   "cost": 0
+  },
+  {
+   "id": "I54",
+   "epic": "E7",
+   "type": "Story",
+   "component": "Realtime",
+   "summary": "As a user on a strict network I can join video calls",
+   "acceptance": [
+    "A TURN server is configurable"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 0,
+   "date": null,
+   "assignee": null,
+   "parent": null,
+   "status": "To Do",
+   "commits": "",
+   "sprint": null,
+   "cost": 0
+  },
+  {
+   "id": "I55",
+   "epic": "E6",
+   "type": "Story",
+   "component": "Frontend",
+   "summary": "As a tablet user I can draw by touch",
+   "acceptance": [
+    "Pointer events draw on touch screens"
+   ],
+   "storyPoints": 5,
+   "estimateHours": 7,
+   "spentHours": 0,
+   "date": null,
+   "assignee": null,
+   "parent": null,
+   "status": "To Do",
+   "commits": "",
+   "sprint": null,
+   "cost": 0
+  },
+  {
+   "id": "I56",
+   "epic": "E6",
+   "type": "Task",
+   "component": "Frontend",
+   "summary": "Make Copy to Clipboard and QR code work",
+   "acceptance": [
+    "Image is copied",
+    "QR code encodes the room link"
+   ],
+   "storyPoints": 3,
+   "estimateHours": 4,
+   "spentHours": 0,
+   "date": null,
+   "assignee": null,
+   "parent": null,
+   "status": "To Do",
+   "commits": "",
+   "sprint": null,
+   "cost": 0
+  }
+ ]
+}
