@@ -63,52 +63,62 @@
   {
    "id": "E1",
    "summary": "Project setup and architecture",
-   "component": "DevOps"
+   "component": "DevOps",
+   "assignee": "Harsh Shukla"
   },
   {
    "id": "E2",
    "summary": "Accounts and authentication",
-   "component": "Auth"
+   "component": "Auth",
+   "assignee": "Rohit Nain"
   },
   {
    "id": "E3",
    "summary": "Data model and persistence",
-   "component": "Database"
+   "component": "Database",
+   "assignee": "Harsh Shukla"
   },
   {
    "id": "E4",
    "summary": "Rooms",
-   "component": "Backend"
+   "component": "Backend",
+   "assignee": "Paawan Jain"
   },
   {
    "id": "E5",
    "summary": "Real-time collaboration",
-   "component": "Realtime"
+   "component": "Realtime",
+   "assignee": "Rohit Nain"
   },
   {
    "id": "E6",
    "summary": "Drawing canvas and tools",
-   "component": "Frontend"
+   "component": "Frontend",
+   "assignee": "Paawan Jain"
   },
   {
    "id": "E7",
    "summary": "Video calling",
-   "component": "Realtime"
+   "component": "Realtime",
+   "assignee": "Paawan Jain"
   },
   {
    "id": "E8",
    "summary": "Web interface and landing page",
-   "component": "Frontend"
+   "component": "Frontend",
+   "assignee": "Paawan Jain"
   },
   {
    "id": "E9",
    "summary": "Build and deployment",
-   "component": "DevOps"
+   "component": "DevOps",
+   "assignee": "Rohit Nain"
   },
   {
    "id": "E10",
    "summary": "Quality and documentation",
-   "component": "QA"
+   "component": "QA",
+   "assignee": "Harsh Shukla"
   }
  ],
  "issues": [
