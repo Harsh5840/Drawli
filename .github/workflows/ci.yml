@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: drawli
+          POSTGRES_PASSWORD: drawli
+          POSTGRES_DB: drawli_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U drawli"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+        env:
+          TEST_DATABASE_URL: postgres://drawli:drawli@localhost:5432/drawli_test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and start the stack, then wait for the healthchecks
+        run: docker compose up -d --build --wait --wait-timeout 120
+        env:
+          JWT_SECRET: ci-only-secret-not-used-elsewhere
+      - run: curl --fail --retry 5 http://localhost:3000/api/health
+      - if: failure()
+        run: docker compose logs
+        env:
+          JWT_SECRET: ci-only-secret-not-used-elsewhere

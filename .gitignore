@@ -1,18 +1,7 @@
-# Binaries
-bin/
-*.exe
-*.dll
-
-# Dependencies
 node_modules/
-vendor/
-
-# Environment
+.next/
+next-env.d.ts
+*.tsbuildinfo
 .env
-
-# Proto generated (optional, if we want to ignore them)
-# internal/protocol/*.pb.go
-
-# OS
-.DS_Store
-Thumbs.db
+.env.*
+!.env.example
