@@ -12,6 +12,8 @@ It is a single Next.js application (React, TypeScript) with a WebSocket endpoint
 ## Features
 
 - Shapes, arrows, text, freehand and eraser, with undo and redo of your own changes
+- Select, move and resize shapes, with mouse, pen or touch
+- Copy the canvas as an image, and share a room by link or QR code
 - Live sync of drawing, erasing and cursors. Late joiners receive the current canvas
 - Video and audio calls between people in a room (WebRTC)
 - Email and password accounts, with optional Google sign-in
@@ -52,7 +54,7 @@ The app needs a long-running Node server for WebSockets, so use a container host
 
 Set `DATABASE_URL`, `JWT_SECRET` and, for Google sign-in, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `APP_URL`. The redirect URI is `<APP_URL>/api/auth/google/callback`.
 
-Video calls use public STUN servers only. Some strict networks also need a TURN server.
+Video calls use public STUN servers. Some strict networks also need a TURN relay: set `TURN_URLS` with either `TURN_SECRET` or `TURN_USERNAME` and `TURN_CREDENTIAL`.
 
 ## Dependency notes
 

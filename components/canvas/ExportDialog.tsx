@@ -6,9 +6,11 @@ import { X, Download, Image, FileCode, Check, Copy } from 'lucide-react';
 interface ExportDialogProps {
     onClose: () => void;
     onExport: (format: 'png' | 'svg', transparent: boolean) => void;
+    /** Puts a PNG of the canvas on the clipboard. Resolves false if the browser refuses. */
+    onCopy: (transparent: boolean) => Promise<boolean>;
 }
 
-export default function ExportDialog({ onClose, onExport }: ExportDialogProps) {
+export default function ExportDialog({ onClose, onExport, onCopy }: ExportDialogProps) {
     const [format, setFormat] = useState<'png' | 'svg'>('png');
     const [transparent, setTransparent] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -19,7 +21,7 @@ export default function ExportDialog({ onClose, onExport }: ExportDialogProps) {
     };
 
     const handleCopyToClipboard = async () => {
-        // Note: This would need canvas access, simplified for now
+        if (!(await onCopy(transparent))) return;
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
