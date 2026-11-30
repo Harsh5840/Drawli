@@ -40,4 +40,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t drawli .
+      - name: Build and start the stack, then wait for the healthchecks
+        run: docker compose up -d --build --wait --wait-timeout 120
+        env:
+          JWT_SECRET: ci-only-secret-not-used-elsewhere
+      - run: curl --fail --retry 5 http://localhost:3000/api/health
+      - if: failure()
+        run: docker compose logs
+        env:
+          JWT_SECRET: ci-only-secret-not-used-elsewhere
