@@ -13,8 +13,7 @@ test("totals match the agreed figures", () => {
       "Bug": 13
     },
     "status": {
-      "Done": 52,
-      "To Do": 4
+      "Done": 56
     },
     "spPerSprint": {
       "DRW Sprint 1": 26,
@@ -24,11 +23,12 @@ test("totals match the agreed figures", () => {
       "DRW Sprint 5": 32,
       "DRW Sprint 6": 22,
       "DRW Sprint 7": 32,
-      "DRW Sprint 8": 24
+      "DRW Sprint 8": 24,
+      "DRW Sprint 9": 21
     },
-    "hours": 293,
+    "hours": 323,
     "estimate": 323,
-    "cost": 146500
+    "cost": 161500
   });
 });
 

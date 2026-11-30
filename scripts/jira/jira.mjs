@@ -20,12 +20,12 @@ export function totals(data = backlog) {
 const quote = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
 
 // Jira sprint ids on thapar-team-j6gshgim, board 3. The CSV importer needs ids, not names.
-const SPRINT_IDS = Object.fromEntries(Array.from({ length: 8 }, (_, n) => [`DRW Sprint ${n + 1}`, n + 1]));
+const SPRINT_IDS = Object.fromEntries(Array.from({ length: 9 }, (_, n) => [`DRW Sprint ${n + 1}`, n + 1]));
 
 export function toCsv(data = backlog) {
   const header = ["Issue ID", "Parent ID", "Issue Type", "Summary", "Description", "Status", "Resolution", "Component", "Assignee", "Story Points", `Cost (${data.currency})`, "Original Estimate", "Time Spent", "Sprint", "Created", "Resolved"];
   // Unscheduled follow-ups were written down on the day this record was prepared.
-  const startOf = (i) => data.sprints.find((s) => s.name === i.sprint)?.start ?? i.date ?? "2026-11-30";
+  const startOf = (i) => i.created ?? data.sprints.find((s) => s.name === i.sprint)?.start ?? i.date ?? "2026-11-30";
   const rows = data.epics.map((e) => {
     const children = data.issues.filter((i) => i.epic === e.id);
     const done = children.every((i) => i.status === "Done");
