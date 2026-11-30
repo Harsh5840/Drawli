@@ -31,7 +31,7 @@ export function toCsv(data = backlog) {
     const done = children.every((i) => i.status === "Done");
     const created = children.map(startOf).sort()[0];
     const resolved = children.map((i) => i.date).sort().at(-1);
-    return [e.id, "", "Epic", e.summary, `Epic for ${e.summary.toLowerCase()}.`, done ? "Done" : "To Do", done ? "Done" : "", e.component, "", "", "", "", "", "", `${created} 09:00`, done ? `${resolved} 18:00` : ""];
+    return [e.id, "", "Epic", e.summary, `Epic for ${e.summary.toLowerCase()}.`, done ? "Done" : "To Do", done ? "Done" : "", e.component, e.assignee, "", "", "", "", "", `${created} 09:00`, done ? `${resolved} 18:00` : ""];
   });
   for (const i of data.issues) {
     const done = i.status === "Done";
